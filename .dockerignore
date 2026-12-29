@@ -1,0 +1,8 @@
+*
+!agent.py
+!manifest_source.py
+!workload_source.py
+!tests/
+!tests/test_agent.py
+!tests/test_workload_source.py
+!Dockerfile

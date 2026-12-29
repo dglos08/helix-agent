@@ -1,0 +1,42 @@
+services:
+  agent:
+    image: "${HELIX_AGENT_IMAGE:?Run bash prepare.sh first}"
+    pull_policy: never
+    network_mode: "container:ollama"
+    user: "${HELIX_AGENT_UID:?Run bash prepare.sh first}:${HELIX_AGENT_GID:?Run bash prepare.sh first}"
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    restart: "no"
+    environment:
+      HELIX_CREDENTIAL_DIR: /credentials
+      HELIX_EVAL_NAMESPACE: "${HELIX_EVAL_NAMESPACE-helix-agent-eval}"
+      HELIX_KUBE_API: "${HELIX_KUBE_API-}"
+      HELIX_KUBE_SUBJECT: "${HELIX_KUBE_SUBJECT-}"
+      HELIX_AUDIT_DIR: /audit
+    volumes:
+      - type: bind
+        source: "${HELIX_AGENT_CONFIG_DIR:?Run bash prepare.sh first}"
+        target: /credentials
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${HELIX_AGENT_AUDIT_DIR:?Run bash prepare.sh first}"
+        target: /audit
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"

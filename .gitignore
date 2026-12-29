@@ -1,0 +1,8 @@
+.env
+.env.*
+audit/
+__pycache__/
+tests/__pycache__/
+*.pyc
+manifests/
+.venv-export/
