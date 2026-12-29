@@ -26,7 +26,7 @@ import uuid
 from manifest_source import correlate, load_source
 import workload_source as workloads
 
-AGENT_VERSION = "0.1.8"
+AGENT_VERSION = "0.1.0"
 MODEL = "qwen3.5:9b-q8_0"
 MODEL_DIGEST = "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a"
 OLLAMA_API = "http://127.0.0.1:11434"

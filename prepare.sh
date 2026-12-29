@@ -45,8 +45,8 @@ if [[ ! "$python_base" =~ ^python@sha256:[a-f0-9]{64}$ ]]; then
 fi
 sudo docker pull "$python_base"
 
-sudo docker build --build-arg "PYTHON_BASE=$python_base" -t helix-agent:0.1.8 .
-image_id=$(sudo docker image inspect helix-agent:0.1.8 --format '{{.Id}}')
+sudo docker build --build-arg "PYTHON_BASE=$python_base" -t helix-agent:0.1.0 .
+image_id=$(sudo docker image inspect helix-agent:0.1.0 --format '{{.Id}}')
 if [[ ! "$image_id" =~ ^sha256:[a-f0-9]{64}$ ]]; then
   echo 'Could not resolve the built agent image ID.' >&2
   exit 1
